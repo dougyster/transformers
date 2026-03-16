@@ -1988,13 +1988,14 @@ class MistralConverter:
 
         merges = []
         vocab = {}
+        num_special_tokens = len(self.additional_special_tokens)
         for idx, token in enumerate(self.additional_special_tokens):
             vocab[token.content] = idx
         bpe_ranks = [base64.b64decode(k["token_bytes"]) for k in bpe_ranks]
         rank_set = set(bpe_ranks)
         token_to_rank = {token: rank for rank, token in enumerate(bpe_ranks)}
         for rank, token in enumerate(tqdm(bpe_ranks, desc="Converting tekken.json to tokenizer.json")):
-            vocab[token_bytes_to_string(token)] = rank
+            vocab[token_bytes_to_string(token)] = rank + num_special_tokens
             if len(token) == 1:
                 continue
             local = []
